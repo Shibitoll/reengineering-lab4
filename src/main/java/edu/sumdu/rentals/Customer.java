@@ -25,42 +25,21 @@ public class Customer {
         int frequentRenterPoints = 0;
         String result = "Rental Record for " + name + "\n";
 
-        for (MovieRental each : movieRentals) {
-            double thisAmount = 0;
-            // Determine the price of each rental.
-            switch (each.getMovie().getPriceCode()) {
-                case Movie.REGULAR:
-                    thisAmount += 2;
-                    if (each.getDaysRented() > 2) {
-                        thisAmount += (each.getDaysRented() - 2) * 1.5;
-                    }
-                    break;
-                case Movie.NEW_RELEASE:
-                    thisAmount += each.getDaysRented() * 3;
-                    break;
-                case Movie.CHILDRENS:
-                    thisAmount += 1.5;
-                    if (each.getDaysRented() > 3) {
-                        thisAmount += (each.getDaysRented() - 3) * 1.25;
-                    }
-                    break;
-                default:
-                    // Deliberate legacy behavior: unknown price code silently costs zero.
-                    break;
-            }
+        for (MovieRental rental : movieRentals) {
+            double thisAmount = rental.getCharge();
             frequentRenterPoints++;
-            if (each.getMovie().getPriceCode() == Movie.NEW_RELEASE
-                    && each.getDaysRented() > 1) {
+            if (rental.getMovie().getPriceCode() == Movie.NEW_RELEASE
+                    && rental.getDaysRented() > 1) {
                 frequentRenterPoints++;
             }
-            result += "\t" + each.getMovie().title + "\t" + thisAmount + "\n";
+            result += "\t" + rental.getMovie().title + "\t" + thisAmount + "\n";
             totalAmount += thisAmount;
         }
 
-        for (VideoGameRental each : gameRentals) {
-            frequentRenterPoints += each.getFrequentRenterPoints();
-            result += "\t" + each.getVideoGame() + "\t" + each.getCharge() + "\n";
-            totalAmount += each.getCharge();
+        for (VideoGameRental rental : gameRentals) {
+            frequentRenterPoints += rental.getFrequentRenterPoints();
+            result += "\t" + rental.getVideoGame() + "\t" + rental.getCharge() + "\n";
+            totalAmount += rental.getCharge();
         }
 
         result += "Amount owed is " + totalAmount + "\n";
