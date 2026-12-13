@@ -26,14 +26,9 @@ public class Customer {
         String result = "Rental Record for " + name + "\n";
 
         for (MovieRental rental : movieRentals) {
-            double thisAmount = rental.getCharge();
-            frequentRenterPoints++;
-            if (rental.getMovie().getPriceCode() == Movie.NEW_RELEASE
-                    && rental.getDaysRented() > 1) {
-                frequentRenterPoints++;
-            }
-            result += "\t" + rental.getMovie().title + "\t" + thisAmount + "\n";
-            totalAmount += thisAmount;
+            frequentRenterPoints += rental.getFrequentRenterPoints();
+            result += "\t" + rental.getMovie().title + "\t" + rental.getCharge() + "\n";
+            totalAmount += rental.getCharge();
         }
 
         for (VideoGameRental rental : gameRentals) {
