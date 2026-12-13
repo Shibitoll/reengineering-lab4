@@ -1,44 +1,56 @@
 package edu.sumdu.rentals;
 
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.List;
 
-/** Legacy code kept intentionally imperfect for safe-refactoring practice. */
 public class Customer {
-    public String name;
-    private final Vector<MovieRental> movieRentals = new Vector<>();
-    private final Vector<VideoGameRental> gameRentals = new Vector<>();
+    private final String name;
+    private final List<MovieRental> movieRentals = new ArrayList<>();
+    private final List<VideoGameRental> gameRentals = new ArrayList<>();
 
     public Customer(String name) {
         this.name = name;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public void addMovieRental(MovieRental rental) {
-        movieRentals.addElement(rental);
+        movieRentals.add(rental);
     }
 
     public void addVideoGameRental(VideoGameRental rental) {
-        gameRentals.addElement(rental);
+        gameRentals.add(rental);
     }
 
     public String statement() {
         double totalAmount = 0;
         int frequentRenterPoints = 0;
-        String result = "Rental Record for " + name + "\n";
+        StringBuilder result = new StringBuilder("Rental Record for " + name + "\n");
 
         for (MovieRental rental : movieRentals) {
             frequentRenterPoints += rental.getFrequentRenterPoints();
-            result += "\t" + rental.getMovie().title + "\t" + rental.getCharge() + "\n";
+            result.append("\t")
+                    .append(rental.getMovie().getTitle())
+                    .append("\t")
+                    .append(rental.getCharge())
+                    .append("\n");
             totalAmount += rental.getCharge();
         }
 
         for (VideoGameRental rental : gameRentals) {
             frequentRenterPoints += rental.getFrequentRenterPoints();
-            result += "\t" + rental.getVideoGame() + "\t" + rental.getCharge() + "\n";
+            result.append("\t")
+                    .append(rental.getVideoGame())
+                    .append("\t")
+                    .append(rental.getCharge())
+                    .append("\n");
             totalAmount += rental.getCharge();
         }
 
-        result += "Amount owed is " + totalAmount + "\n";
-        result += "You earned " + frequentRenterPoints + " frequent renter points";
-        return result;
+        result.append("Amount owed is ").append(totalAmount).append("\n");
+        result.append("You earned ").append(frequentRenterPoints).append(" frequent renter points");
+        return result.toString();
     }
 }
